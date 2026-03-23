@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetroTech — Partnership Opportunity | Out for Change</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #25557C;
+      --navy-dark:   #0b1d2e;
+      --navy-mid:    #0f2a40;
+      --cyan:        #28ABC6;
+      --pink:        #E53582;
+      --gold:        #FFD067;
+      --navy-light:  #2d6491;
+      --text:        #1a1a2e;
+      --text-mid:    #3d4b5c;
+      --text-light:  #7a8b9a;
+      --bg:          #ffffff;
+      --bg-off:      #f8f9fb;
+      --border:      #e4eaf0;
+      --section-pad: 100px 0;
+      --container:   1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    h1, h2, h3, h4 { font-weight: 800; line-height: 1.2; }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .section-lead {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-mid);
+      font-weight: 400;
+      line-height: 1.8;
+      max-width: 700px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      z-index: 100;
+      background: rgba(11,29,46,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 16px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-mark { width: 32px; height: 28px; }
+
+    .nav-logo-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span { color: var(--pink); }
+    .nav-logo-sub { font-size: 11px; color: rgba(255,255,255,0.45); font-weight: 400; }
+
+    .nav-cta {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      padding: 11px 28px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(229,53,130,0.35);
+    }
+
+    .nav-cta:hover {
+      background: #d42b72;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(229,53,130,0.45);
+    }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: var(--navy-dark);
+    }
+
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(90px);
+    }
+
+    .hero-glow-1 { width: 600px; height: 600px; background: rgba(40,171,198,0.12); top: -200px; right: -150px; }
+    .hero-glow-2 { width: 500px; height: 500px; background: rgba(229,53,130,0.10); bottom: 100px; left: -100px; }
+    .hero-glow-3 { width: 300px; height: 300px; background: rgba(255,208,103,0.07); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    .hero-tracks-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @keyframes drawLine {
+      from { stroke-dashoffset: 2400; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    @keyframes stationPulse {
+      0%, 100% { opacity: 1; r: 5; }
+      50%       { opacity: 0.5; r: 8; }
+    }
+
+    .ml-cyan { fill: none; stroke: #28ABC6; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2400; animation: drawLine 2.6s cubic-bezier(0.4,0,0.2,1) 0.3s both; }
+    .ml-pink { fill: none; stroke: #E53582; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2400; animation: drawLine 3s cubic-bezier(0.4,0,0.2,1) 0.6s both; }
+    .ml-gold { fill: none; stroke: #FFD067; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2400; animation: drawLine 2.8s cubic-bezier(0.4,0,0.2,1) 0.9s both; }
+    .ml-blue { fill: none; stroke: #4a8ab5; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2400; animation: drawLine 3.2s cubic-bezier(0.4,0,0.2,1) 0.1s both; }
+
+    .station-dot { animation: stationPulse 2.2s ease-in-out infinite; }
+
+    .hero-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 40px 60px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(40,171,198,0.1);
+      border: 1px solid rgba(40,171,198,0.28);
+      color: var(--cyan);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 44px;
+      letter-spacing: 0.04em;
+      animation: heroIn 0.8s ease 0.1s both;
+    }
+
+    .badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: stationPulse 2s ease-in-out infinite;
+    }
+
+    .hero-h1-line1 {
+      font-size: clamp(36px, 6.5vw, 82px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      animation: heroIn 1s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+    }
+
+    .hero-h1-line2 {
+      font-size: clamp(32px, 6vw, 76px);
+      font-weight: 900;
+      color: var(--pink);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 40px;
+      animation: heroIn 1s cubic-bezier(0.22,1,0.36,1) 0.35s both;
+    }
+
+    .hero-accent-bar {
+      width: 90px; height: 4px;
+      background: linear-gradient(to right, var(--cyan), var(--pink));
+      border-radius: 2px;
+      margin: 0 auto 40px;
+      animation: heroIn 0.7s ease 0.5s both;
+    }
+
+    .hero-subline {
+      font-size: clamp(15px, 1.9vw, 20px);
+      color: rgba(255,255,255,0.68);
+      line-height: 1.85;
+      max-width: 740px;
+      margin: 0 auto 14px;
+      font-weight: 400;
+      animation: heroIn 0.7s ease 0.6s both;
+    }
+
+    .hero-support-line {
+      font-size: 14px;
+      color: rgba(255,255,255,0.38);
+      font-weight: 500;
+      margin-bottom: 52px;
+      animation: heroIn 0.7s ease 0.7s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      animation: heroIn 0.7s ease 0.8s both;
+    }
+
+    .hero-station-bar {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.04);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      animation: heroIn 0.8s ease 1s both;
+    }
+
+    .station-bar-inner {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .station-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      gap: 7px;
+      transition: background 0.2s;
+    }
+
+    .station-item:last-child { border-right: none; }
+    .station-item:hover { background: rgba(255,255,255,0.04); }
+
+    .station-pill { height: 5px; width: 32px; border-radius: 3px; }
+    .station-name { font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,0.78); line-height: 1.3; }
+    .station-num  { font-size: 10px; color: rgba(255,255,255,0.35); }
+
+    /* ─── BUTTONS ─── */
+    .btn-primary {
+      background: var(--pink);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(229,53,130,0.4);
+    }
+
+    .btn-primary:hover { background: #d42b72; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(229,53,130,0.5); }
+
+    .btn-ghost-hero {
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 16px 32px;
+      border-radius: 999px;
+      transition: color 0.2s, gap 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost-hero:hover { color: #fff; gap: 12px; border-color: rgba(255,255,255,0.4); }
+
+    .btn-ghost {
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .btn-ghost:hover { gap: 10px; }
+
+    /* ─── CHALLENGE ─── */
+    #challenge { padding: var(--section-pad); background: var(--bg-off); }
+
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 60px;
+    }
+
+    .challenge-block {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      border: 1px solid var(--border);
+    }
+
+    .challenge-block-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 20px; }
+    .challenge-block h3 { font-size: 20px; color: var(--navy); margin-bottom: 14px; }
+    .challenge-block p  { font-size: 15px; color: var(--text-mid); line-height: 1.8; }
+
+    .stat-comparison {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .stat-box { padding: 36px 28px; text-align: center; background: #fff; border-right: 1px solid var(--border); }
+    .stat-box:last-child { border-right: none; }
+    .stat-box-num { font-size: 46px; font-weight: 900; line-height: 1; margin-bottom: 8px; }
+    .stat-box-label { font-size: 14px; color: var(--text-light); line-height: 1.5; }
+
+    .highlight-box {
+      margin-top: 36px;
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 32px 40px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .highlight-box-icon { font-size: 32px; flex-shrink: 0; }
+    .highlight-box p { font-size: 16px; line-height: 1.8; }
+    .highlight-box strong { color: var(--gold); }
+
+    /* ─── SOLUTION ─── */
+    #solution { padding: var(--section-pad); }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 64px;
+    }
+
+    .track-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .track-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(37,85,124,0.1); border-color: var(--cyan); }
+
+    .track-card::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 4px; }
+    .track-card.c1::before { background: var(--cyan); }
+    .track-card.c2::before { background: var(--pink); }
+    .track-card.c3::before { background: var(--gold); }
+    .track-card.c4::before { background: var(--navy); }
+    .track-card.c5::before { background: var(--cyan); }
+    .track-card.c6::before { background: var(--pink); }
+
+    .track-num  { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-light); margin-bottom: 12px; display: block; }
+    .track-name { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 12px; line-height: 1.3; }
+    .track-desc { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; }
+    .track-target { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-off); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--navy); }
+
+    /* ─── JOURNEY ─── */
+    #journey { padding: var(--section-pad); background: var(--navy); color: #fff; }
+    #journey .section-title { color: #fff; }
+    #journey .section-lead  { color: rgba(255,255,255,0.7); max-width: 600px; }
+
+    .journey-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 64px;
+      position: relative;
+    }
+
+    .journey-steps::before { content: ''; position: absolute; top: 28px; left: 10%; right: 10%; height: 2px; background: rgba(255,255,255,0.12); }
+
+    .journey-step { text-align: center; padding: 0 12px; position: relative; }
+
+    .step-dot { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; font-size: 18px; position: relative; z-index: 1; }
+    .step-dot.s1 { background: var(--cyan); }
+    .step-dot.s2 { background: var(--pink); }
+    .step-dot.s3 { background: var(--gold); color: var(--navy); }
+    .step-dot.s4 { background: rgba(255,255,255,0.15); }
+    .step-dot.s5 { background: var(--cyan); }
+
+    .step-label { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+    .step-text  { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+    .support-strip { margin-top: 72px; background: rgba(255,255,255,0.07); border-radius: 16px; padding: 36px 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .support-item { display: flex; align-items: flex-start; gap: 14px; }
+    .support-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .support-item h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .support-item p  { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+    /* ─── IMPACT ─── */
+    #impact { padding: var(--section-pad); background: var(--bg-off); }
+
+    .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+
+    .impact-card { background: #fff; border-radius: 20px; padding: 40px 32px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+    .impact-card-accent { position: absolute; top: 0; right: 0; width: 80px; height: 80px; border-radius: 0 20px 0 80px; }
+    .impact-card.ic1 .impact-card-accent { background: rgba(40,171,198,0.1); }
+    .impact-card.ic2 .impact-card-accent { background: rgba(229,53,130,0.1); }
+    .impact-card.ic3 .impact-card-accent { background: rgba(255,208,103,0.15); }
+
+    .impact-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 16px; line-height: 1.3; }
+    .impact-text  { font-size: 14px; color: var(--text-mid); line-height: 1.8; }
+    .impact-text strong { color: var(--navy); }
+
+    .roi-banner { margin-top: 40px; background: linear-gradient(135deg, var(--navy) 0%, #1a3f5c 100%); border-radius: 20px; padding: 48px 56px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 60px; }
+    .roi-banner h3 { font-size: 24px; color: #fff; font-weight: 800; margin-bottom: 14px; }
+    .roi-banner p  { font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.8; }
+    .roi-banner strong { color: var(--gold); }
+
+    .roi-nums { display: flex; flex-direction: column; gap: 20px; min-width: 220px; }
+    .roi-num-item { text-align: center; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 20px 24px; }
+    .roi-num-item .n { font-size: 42px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+    .roi-num-item .l { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+    /* ─── PROOF ─── */
+    #proof { padding: var(--section-pad); }
+
+    .proof-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 60px; align-items: start; }
+    .proof-block h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border); }
+
+    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-row-label { font-size: 14px; color: var(--text-mid); }
+    .stat-row-value { font-size: 22px; font-weight: 900; color: var(--navy); }
+    .stat-row-value.pink { color: var(--pink); }
+    .stat-row-value.cyan { color: var(--cyan); }
+
+    .partner-list { display: flex; flex-direction: column; gap: 14px; }
+    .partner-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--bg-off); border-radius: 12px; border: 1px solid var(--border); }
+    .partner-dot  { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .partner-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .partner-role { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+    .uni-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+    .uni-pill  { background: var(--bg-off); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; font-size: 13px; font-weight: 600; color: var(--navy); text-align: center; }
+
+    /* ─── STORY ─── */
+    #story { padding: var(--section-pad); background: var(--bg-off); }
+
+    .story-inner { background: var(--navy); border-radius: 24px; padding: 72px 80px; position: relative; overflow: hidden; }
+    .story-inner::before { content: ''; position: absolute; top: -80px; left: -80px; width: 300px; height: 300px; border-radius: 50%; background: rgba(229,53,130,0.12); }
+    .story-inner::after  { content: ''; position: absolute; bottom: -100px; right: -80px; width: 380px; height: 380px; border-radius: 50%; background: rgba(40,171,198,0.1); }
+
+    .story-content { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; text-align: center; }
+    .story-quote-mark { font-size: 72px; color: var(--pink); line-height: 1; margin-bottom: 8px; font-family: Georgia, serif; }
+    .story-quote { font-size: clamp(18px, 2.2vw, 24px); color: #fff; line-height: 1.75; font-weight: 400; margin-bottom: 36px; }
+    .story-quote strong { color: var(--gold); font-weight: 700; }
+    .story-divider { width: 60px; height: 3px; background: var(--pink); margin: 0 auto 28px; border-radius: 2px; }
+    .story-context { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+
+    /* ─── PARTNERSHIP ─── */
+    #partnership { padding: var(--section-pad); }
+
+    .partnership-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 60px; }
+    .what-we-need { display: flex; flex-direction: column; gap: 16px; }
+
+    .need-item { display: flex; gap: 16px; align-items: flex-start; padding: 24px; background: var(--bg-off); border-radius: 14px; border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s; }
+    .need-item:hover { border-color: var(--cyan); transform: translateX(4px); }
+
+    .need-item-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .need-item-icon.n1 { background: rgba(40,171,198,0.1); }
+    .need-item-icon.n2 { background: rgba(229,53,130,0.1); }
+    .need-item-icon.n3 { background: rgba(255,208,103,0.15); }
+    .need-item-icon.n4 { background: rgba(37,85,124,0.1); }
+
+    .need-item h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .need-item p  { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+    .what-you-get { background: linear-gradient(160deg, var(--navy) 0%, #1d4a6b 100%); border-radius: 20px; padding: 44px 40px; color: #fff; }
+    .what-you-get h3 { font-size: 22px; color: #fff; margin-bottom: 32px; }
+
+    .benefit-list { display: flex; flex-direction: column; gap: 20px; }
+    .benefit-item { display: flex; align-items: flex-start; gap: 14px; }
+    .benefit-check { width: 24px; height: 24px; border-radius: 50%; background: var(--cyan); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-size: 12px; color: #fff; font-weight: 700; }
+    .benefit-text { font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+    .benefit-text strong { color: #fff; }
+
+    /* ─── CTA ─── */
+    #cta { padding: 120px 0; text-align: center; background: var(--bg-off); }
+    .cta-inner { max-width: 680px; margin: 0 auto; }
+    .cta-inner .section-title { font-size: clamp(30px, 4vw, 48px); margin-bottom: 20px; }
+    .cta-inner .section-lead  { max-width: 100%; margin: 0 auto 48px; text-align: center; }
+    .cta-actions { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .btn-big { padding: 18px 48px; font-size: 18px; border-radius: 999px; }
+    .contact-info { margin-top: 40px; font-size: 14px; color: var(--text-light); }
+    .contact-info a { color: var(--navy); text-decoration: none; font-weight: 600; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--navy-dark); color: rgba(255,255,255,0.4); padding: 36px 0; font-size: 13px; text-align: center; }
+    footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up  { animation: fadeUp 0.7s ease both; }
+    .delay-1  { animation-delay: 0.1s; }
+    .delay-2  { animation-delay: 0.22s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .challenge-grid, .proof-cols, .partnership-grid { grid-template-columns: 1fr; gap: 32px; }
+      .tracks-grid   { grid-template-columns: 1fr 1fr; }
+      .impact-grid   { grid-template-columns: 1fr; }
+      .journey-steps { grid-template-columns: 1fr 1fr; }
+      .journey-steps::before { display: none; }
+      .support-strip { grid-template-columns: 1fr 1fr; }
+      .stat-comparison { grid-template-columns: 1fr; }
+      .roi-banner { grid-template-columns: 1fr; }
+      .story-inner { padding: 48px 32px; }
+      .station-bar-inner { grid-template-columns: repeat(3, 1fr); }
+      .container { padding: 0 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .tracks-grid { grid-template-columns: 1fr; }
+      .uni-grid    { grid-template-columns: 1fr; }
+      .support-strip { grid-template-columns: 1fr; }
+      .hero-actions  { flex-direction: column; }
+      .station-bar-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials {
+      padding: var(--section-pad);
+      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #testimonials::before {
+      content: '';
+      position: absolute;
+      top: -250px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(40,171,198,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #testimonials::after {
+      content: '';
+      position: absolute;
+      bottom: -250px; left: -200px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229,53,130,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 64px;
+      position: relative; z-index: 1;
+    }
+    .testimonials-header .section-title { color: #fff; }
+    .testimonials-header .section-lead  { color: rgba(255,255,255,0.5); margin: 0 auto; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      position: relative; z-index: 1;
+    }
+    @media (max-width: 720px) { .testimonials-grid { grid-template-columns: 1fr; } }
+    .testimonial-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 48px 40px 44px;
+      position: relative;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(40,171,198,0.35);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.35), 0 0 50px rgba(40,171,198,0.07);
+    }
+    .testimonial-card.card-pink:hover {
+      border-color: rgba(229,53,130,0.35);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.35), 0 0 50px rgba(229,53,130,0.07);
+    }
+    .t-quote-mark {
+      font-size: 88px; line-height: 1;
+      font-family: Georgia, serif;
+      position: absolute; top: 16px; left: 32px;
+      color: var(--cyan); opacity: 0.15;
+      pointer-events: none; user-select: none;
+    }
+    .card-pink .t-quote-mark { color: var(--pink); }
+    .t-body {
+      font-size: clamp(15px, 1.5vw, 17px);
+      color: rgba(255,255,255,0.78);
+      line-height: 1.88; font-style: italic;
+      margin-bottom: 36px;
+      position: relative; z-index: 1;
+    }
+    .t-author { display: flex; align-items: center; gap: 16px; }
+    .t-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%; flex-shrink: 0;
+      border: 2.5px solid rgba(40,171,198,0.5);
+      overflow: hidden; background: #0d2035;
+    }
+    .card-pink .t-avatar { border-color: rgba(229,53,130,0.5); }
+    .t-name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .t-role { font-size: 13px; font-weight: 500; color: var(--cyan); margin-bottom: 4px; }
+    .card-pink .t-role { color: var(--pink); }
+    .t-tag { font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.08em; }
+    .t-accent-line {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(to right, var(--cyan), transparent);
+      border-radius: 0 0 24px 24px;
+    }
+    .card-pink .t-accent-line { background: linear-gradient(to right, var(--pink), transparent); }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <svg class="nav-logo-mark" viewBox="0 0 48 42" fill="none">
+        <polygon points="16,4 28,22 4,22"  fill="#28ABC6"/>
+        <polygon points="32,4 44,22 20,22" fill="#FFD067"/>
+        <polygon points="10,22 22,40 4,34" fill="#E53582"/>
+        <polygon points="26,22 38,40 20,34" fill="#25557C"/>
+      </svg>
+      <div>
+        <div class="nav-logo-text">Out for <span>Change</span></div>
+        <div class="nav-logo-sub">Organization for Ex-Ultra-Orthodox Community Members</div>
+      </div>
+    </div>
+    <a href="#cta" class="nav-cta">Let's Talk Partnership</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════
+     1. HERO
+═══════════════════════════════════ -->
+<section id="hero">
+
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-glow hero-glow-3"></div>
+
+  <!-- Animated metro track lines -->
+  <svg class="hero-tracks-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <path class="metro-line ml-cyan" d="M -40 680 L 200 680 Q 260 680 280 640 L 340 520 Q 360 480 420 480 L 680 480 Q 740 480 760 440 L 820 320 Q 840 280 900 280 L 1200 280 Q 1260 280 1280 240 L 1340 140 L 1500 140"/>
+    <path class="metro-line ml-pink" d="M -40 820 L 160 820 Q 220 820 240 780 L 340 580 Q 360 540 420 540 L 600 540 Q 660 540 700 500 L 800 380 Q 840 340 900 340 L 1100 340 Q 1160 340 1200 300 L 1300 180 L 1500 180"/>
+    <path class="metro-line ml-gold" d="M -40 200 L 300 200 Q 360 200 400 240 L 480 360 Q 520 400 580 400 L 860 400 Q 920 400 960 360 L 1020 280 Q 1060 240 1120 240 L 1500 240"/>
+    <path class="metro-line ml-blue" d="M -40 760 L 100 760 Q 160 760 200 720 L 320 560 Q 360 520 420 520 L 740 520 Q 800 520 840 480 L 920 360 Q 960 320 1020 320 L 1500 320"/>
+
+    <circle cx="280"  cy="640" r="5" fill="#28ABC6" class="station-dot" style="animation-delay:0.5s"/>
+    <circle cx="760"  cy="440" r="5" fill="#28ABC6" class="station-dot" style="animation-delay:1.0s"/>
+    <circle cx="1280" cy="240" r="5" fill="#28ABC6" class="station-dot" style="animation-delay:1.5s"/>
+    <circle cx="340"  cy="580" r="5" fill="#E53582" class="station-dot" style="animation-delay:0.7s"/>
+    <circle cx="800"  cy="380" r="5" fill="#E53582" class="station-dot" style="animation-delay:1.2s"/>
+    <circle cx="1200" cy="300" r="5" fill="#E53582" class="station-dot" style="animation-delay:1.7s"/>
+    <circle cx="480"  cy="360" r="4" fill="#FFD067" class="station-dot" style="animation-delay:1.0s"/>
+    <circle cx="960"  cy="360" r="4" fill="#FFD067" class="station-dot" style="animation-delay:1.5s"/>
+
+    <g opacity="0.06" fill="#ffffff">
+      <circle cx="120" cy="120" r="2"/><circle cx="240" cy="120" r="2"/><circle cx="360" cy="120" r="2"/>
+      <circle cx="480" cy="120" r="2"/><circle cx="600" cy="120" r="2"/><circle cx="720" cy="120" r="2"/>
+      <circle cx="840" cy="120" r="2"/><circle cx="960" cy="120" r="2"/><circle cx="1080" cy="120" r="2"/>
+      <circle cx="1200" cy="120" r="2"/><circle cx="1320" cy="120" r="2"/>
+      <circle cx="120" cy="240" r="2"/><circle cx="240" cy="240" r="2"/><circle cx="360" cy="240" r="2"/>
+      <circle cx="480" cy="240" r="2"/><circle cx="600" cy="240" r="2"/><circle cx="720" cy="240" r="2"/>
+      <circle cx="840" cy="240" r="2"/><circle cx="960" cy="240" r="2"/><circle cx="1080" cy="240" r="2"/>
+      <circle cx="1200" cy="240" r="2"/><circle cx="1320" cy="240" r="2"/>
+      <circle cx="120" cy="360" r="2"/><circle cx="240" cy="360" r="2"/><circle cx="360" cy="360" r="2"/>
+      <circle cx="480" cy="360" r="2"/><circle cx="600" cy="360" r="2"/><circle cx="720" cy="360" r="2"/>
+      <circle cx="840" cy="360" r="2"/><circle cx="960" cy="360" r="2"/><circle cx="1080" cy="360" r="2"/>
+      <circle cx="1200" cy="360" r="2"/><circle cx="1320" cy="360" r="2"/>
+      <circle cx="120" cy="480" r="2"/><circle cx="240" cy="480" r="2"/><circle cx="360" cy="480" r="2"/>
+      <circle cx="480" cy="480" r="2"/><circle cx="600" cy="480" r="2"/><circle cx="720" cy="480" r="2"/>
+      <circle cx="840" cy="480" r="2"/><circle cx="960" cy="480" r="2"/><circle cx="1080" cy="480" r="2"/>
+      <circle cx="1200" cy="480" r="2"/><circle cx="1320" cy="480" r="2"/>
+    </g>
+  </svg>
+
+  <!-- Hero text -->
+  <div class="hero-body">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      MetroTech Initiative — Strategic Partnership 2026
+    </div>
+
+    <h1 class="hero-h1-line1">Come Be Part of the Change</h1>
+    <h1 class="hero-h1-line2">Join the MetroTech Initiative</h1>
+
+    <div class="hero-accent-bar"></div>
+
+    <p class="hero-subline">
+      MetroTech opens pathways into quality tech employment for ex-ultra-Orthodox youth —
+      building a national-scale socio-economic growth engine that Israel needs now.
+    </p>
+
+    <p class="hero-support-line">
+      From training ecosystem to industry placement — a complete model that delivers results
+    </p>
+
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Let's Talk Partnership</a>
+      <a href="#challenge" class="btn-ghost-hero">Why This Matters →</a>
+    </div>
+  </div>
+
+  <!-- Station bar -->
+  <div class="hero-station-bar">
+    <div class="station-bar-inner">
+      <div class="station-item">
+        <div class="station-pill" style="background:#28ABC6;"></div>
+        <div class="station-name">Pre-Academic Prep</div>
+        <div class="station-num">40 participants</div>
+      </div>
+      <div class="station-item">
+        <div class="station-pill" style="background:#E53582;"></div>
+        <div class="station-name">Academic Prep</div>
+        <div class="station-num">30 participants</div>
+      </div>
+      <div class="station-item">
+        <div class="station-pill" style="background:#FFD067;"></div>
+        <div class="station-name">Tech Bachelor's Degree</div>
+        <div class="station-num">45 participants</div>
+      </div>
+      <div class="station-item">
+        <div class="station-pill" style="background:#25557C;"></div>
+        <div class="station-name">Engineering Technician</div>
+        <div class="station-num">20 participants</div>
+      </div>
+      <div class="station-item">
+        <div class="station-pill" style="background:#28ABC6;"></div>
+        <div class="station-name">Academic Foundation</div>
+        <div class="station-num">20 participants</div>
+      </div>
+      <div class="station-item">
+        <div class="station-pill" style="background:#E53582;"></div>
+        <div class="station-name">Pre-Military Tech Track</div>
+        <div class="station-num">30 participants</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════
+     2. THE CHALLENGE
+═══════════════════════════════════ -->
+<section id="challenge">
+  <div class="container">
+    <span class="eyebrow">The Need &amp; The Challenge</span>
+    <h2 class="section-title">Enormous Potential — Held Back by Structural Gaps</h2>
+    <p class="section-lead">
+      Ex-ultra-Orthodox youth arrive with high motivation and a deep desire to integrate into Israeli society —
+      but face severe barriers: educational gaps, financial hardship, and the absence of any family or community safety net.
+    </p>
+
+    <div class="stat-comparison">
+      <div class="stat-box">
+        <div class="stat-box-num" style="color:var(--navy);">15%</div>
+        <div class="stat-box-label">of ex-Haredim over 30<br/>hold an academic degree</div>
+      </div>
+      <div class="stat-box" style="background:var(--bg-off);">
+        <div class="stat-box-num" style="color:var(--text-light);">VS</div>
+        <div class="stat-box-label" style="color:var(--text-light);">The gap between<br/>ex-Haredim &amp; secular Israelis</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-num" style="color:var(--cyan);">50%</div>
+        <div class="stat-box-label">of non-Haredi Israelis<br/>hold an academic degree</div>
+      </div>
+    </div>
+
+    <div class="challenge-grid">
+      <div class="challenge-block">
+        <div class="challenge-block-icon" style="background:rgba(40,171,198,0.1);">📚</div>
+        <h3>Education &amp; Skills Gaps</h3>
+        <p>The ultra-Orthodox education system does not prepare students for tech careers. Missing matriculation units, low-level math and English, and learning skills that need rebuilding from scratch — these create real entry barriers into the hi-tech industry.</p>
+      </div>
+      <div class="challenge-block">
+        <div class="challenge-block-icon" style="background:rgba(229,53,130,0.1);">🏠</div>
+        <h3>No Safety Net</h3>
+        <p>Unlike those who remained in the ultra-Orthodox community, people who leave face a complete absence of family and community support. This means a near-impossible challenge: financing education without a loan, with no cushion to fall back on during training — resulting in high dropout rates without sustained guidance.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="highlight-box-icon">⚡</div>
+      <p>
+        More than <strong>3,500 people leave the ultra-Orthodox community every year</strong> — roughly 13% of each cohort.
+        That rate has <strong>doubled within a decade</strong> and continues to rise.
+        Without a proper integration infrastructure, vast human potential is simply lost.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     3. THE SOLUTION
+═══════════════════════════════════ -->
+<section id="solution">
+  <div class="container">
+    <span class="eyebrow">The Solution</span>
+    <h2 class="section-title">MetroTech — A Holistic End-to-End Model</h2>
+    <p class="section-lead">
+      Not a course. Not a single scholarship. MetroTech is a complete ecosystem: academic training, personal mentoring,
+      emotional and financial support, and placement into quality tech employment — all under one roof.
+    </p>
+
+    <div class="tracks-grid">
+      <div class="track-card c1">
+        <span class="track-num">TRACK 01</span>
+        <div class="track-name">Pre-Academic Preparatory Program</div>
+        <p class="track-desc">A 5-month program to complete up to 8 matriculation units, including 4 units of math. Includes extended personal mentoring, academic and emotional support, and guidance toward the next step.</p>
+        <span class="track-target">🎯 40 participants — 2026</span>
+      </div>
+
+      <div class="track-card c2">
+        <span class="track-num">TRACK 02</span>
+        <div class="track-name">Academic Preparatory Program</div>
+        <p class="track-desc">A prep program for participants seeking engineering and exact-science degrees. Covers math at the 4-unit level, English placement, and academic study skills.</p>
+        <span class="track-target">🎯 30 participants — 2026</span>
+      </div>
+
+      <div class="track-card c3">
+        <span class="track-num">TRACK 03</span>
+        <div class="track-name">Key to the Future — Tech Bachelor's Degree</div>
+        <p class="track-desc">A full academic degree in technology or engineering, with 360° support — academic, financial, and emotional. Includes an industry-facing curriculum and direct employer connections.</p>
+        <span class="track-target">🎯 45 participants — 2026</span>
+      </div>
+
+      <div class="track-card c4">
+        <span class="track-num">TRACK 04</span>
+        <div class="track-name">Engineering Technician Degree</div>
+        <p class="track-desc">An engineering technician degree in industrial and tech fields, with full academic and personal 360° support and proven job placement upon completion.</p>
+        <span class="track-target">🎯 20 participants — 2026</span>
+      </div>
+
+      <div class="track-card c5">
+        <span class="track-num">TRACK 05</span>
+        <div class="track-name">Academic Foundation Program</div>
+        <p class="track-desc">Comprehensive support to complete 8 matriculation units and pass MAHAT exams — the prerequisite for enrollment in engineering technician studies.</p>
+        <span class="track-target">🎯 20 participants — 2026</span>
+      </div>
+
+      <div class="track-card c6">
+        <span class="track-num">TRACK 06</span>
+        <div class="track-name">Pre-Military Tech Track</div>
+        <p class="track-desc">An innovative pre-military tech preparatory program helping ex-Haredi youth integrate into IDF technology units — with military service as an entry point to a professional tech career.</p>
+        <span class="track-target">🎯 30 participants — 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     4. HOW IT WORKS
+═══════════════════════════════════ -->
+<section id="journey">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--cyan);">The Participant Journey</span>
+    <h2 class="section-title">From First Contact to Industry Placement</h2>
+    <p class="section-lead">Every participant follows a structured, measurable journey — with clear checkpoints, a support network at every stage, and a tangible outcome at the finish line.</p>
+
+    <div class="journey-steps">
+      <div class="journey-step">
+        <div class="step-dot s1">🔍</div>
+        <div class="step-label">Identification &amp; Screening</div>
+        <div class="step-text">Candidate outreach, readiness assessment, and routing to the right track</div>
+      </div>
+      <div class="journey-step">
+        <div class="step-dot s2">📖</div>
+        <div class="step-label">Academic Training</div>
+        <div class="step-text">On-campus studies, gap completion, and academic skill-building</div>
+      </div>
+      <div class="journey-step">
+        <div class="step-dot s3">🤝</div>
+        <div class="step-label">360° Support Wrap</div>
+        <div class="step-text">Mentor, emotional support, living stipends, and ongoing financial assistance</div>
+      </div>
+      <div class="journey-step">
+        <div class="step-dot s4">💼</div>
+        <div class="step-label">Industry Connection</div>
+        <div class="step-text">Extracurricular curriculum, employer exposure, and employability skills</div>
+      </div>
+      <div class="journey-step">
+        <div class="step-dot s5">🚀</div>
+        <div class="step-label">Successful Placement</div>
+        <div class="step-text">Quality tech employment in hi-tech, engineering, or meaningful military service</div>
+      </div>
+    </div>
+
+    <div class="support-strip">
+      <div class="support-item">
+        <div class="support-icon" style="background:rgba(40,171,198,0.15);">🧑‍🏫</div>
+        <div>
+          <h4>Personal Mentor</h4>
+          <p>Every participant is paired with a one-on-one mentor throughout the entire program</p>
+        </div>
+      </div>
+      <div class="support-item">
+        <div class="support-icon" style="background:rgba(229,53,130,0.15);">💰</div>
+        <div>
+          <h4>Living Stipends</h4>
+          <p>Financial support that enables full focus on studies and prevents dropout</p>
+        </div>
+      </div>
+      <div class="support-item">
+        <div class="support-icon" style="background:rgba(255,208,103,0.2);">🧠</div>
+        <div>
+          <h4>Psychological Support</h4>
+          <p>Counseling and community — because social transition demands resilience</p>
+        </div>
+      </div>
+      <div class="support-item">
+        <div class="support-icon" style="background:rgba(255,255,255,0.1);">🏛️</div>
+        <div>
+          <h4>Benefits Navigation</h4>
+          <p>Securing CHE scholarships, MAHAT funding, and Ministry of Defense grants</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     5. IMPACT
+═══════════════════════════════════ -->
+<section id="impact">
+  <div class="container">
+    <span class="eyebrow">Why This Matters</span>
+    <h2 class="section-title">An Investment with Measurable Social &amp; Economic Returns</h2>
+    <p class="section-lead">MetroTech is not a welfare project — it's a growth engine. Every dollar invested generates measurable returns: economic, social, and national.</p>
+
+    <div class="impact-grid">
+      <div class="impact-card ic1">
+        <div class="impact-card-accent"></div>
+        <div class="impact-title">Real Economic Mobility</div>
+        <p class="impact-text">
+          Program graduates move from low-wage jobs to technology roles. The difference between <strong>average hi-tech salaries and the national average</strong> translates directly into higher productivity, higher tax contributions, and stronger consumer spending — a clear national ROI.
+        </p>
+      </div>
+
+      <div class="impact-card ic2">
+        <div class="impact-card-accent"></div>
+        <div class="impact-title">Solving the Tech Talent Shortage</div>
+        <p class="impact-text">
+          Israel is grappling with a severe shortage of engineers and developers. <strong>Ex-Haredi youth represent an untapped talent pool</strong> — highly motivated, capable, and waiting for the right door to open.
+        </p>
+      </div>
+
+      <div class="impact-card ic3">
+        <div class="impact-card-accent"></div>
+        <div class="impact-title">Success Stories That Ripple Outward</div>
+        <p class="impact-text">
+          Every MetroTech graduate becomes <strong>a role model</strong> for thousands of others. The impact compounds: one success lowers psychological barriers and creates growing demand for the program itself.
+        </p>
+      </div>
+    </div>
+
+    <div class="roi-banner">
+      <div>
+        <h3>Philanthropic Leverage — Money That Multiplies</h3>
+        <p>
+          MetroTech's operating model enables <strong>systematic unlocking of existing government resources</strong> —
+          CHE scholarships, MAHAT funding, and Ministry of Defense grants.
+          In 2025 alone, we channeled <strong>over 1 million NIS</strong> in public funds to program participants.
+          Every philanthropic shekel funds what the state doesn't cover —
+          and amplifies the total impact significantly.
+        </p>
+      </div>
+      <div class="roi-nums">
+        <div class="roi-num-item">
+          <div class="n">75%</div>
+          <div class="l">Target completion rate after Year 1</div>
+        </div>
+        <div class="roi-num-item">
+          <div class="n">85%</div>
+          <div class="l">Target participant satisfaction rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     6. PROOF
+═══════════════════════════════════ -->
+<section id="proof">
+  <div class="container">
+    <span class="eyebrow">Credibility &amp; Track Record</span>
+    <h2 class="section-title">Real Numbers. Real Partners. Real Results.</h2>
+    <p class="section-lead">MetroTech is already operating — not a pilot on paper. The model launched in 2025 and is expanding in 2026.</p>
+
+    <div class="proof-cols">
+      <div class="proof-block">
+        <h3>2025 Performance Data</h3>
+        <div class="stat-row">
+          <span class="stat-row-label">Students in Pre-Academic Prep</span>
+          <span class="stat-row-value">20</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">Students in Academic Prep Program</span>
+          <span class="stat-row-value cyan">31</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">Students in Bachelor's Degree Track</span>
+          <span class="stat-row-value">35</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">Government funds channeled to participants</span>
+          <span class="stat-row-value pink">₪1M+</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">New members joined Out for Change in 2025</span>
+          <span class="stat-row-value">1,700</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">Total registered members</span>
+          <span class="stat-row-value cyan">8,000+</span>
+        </div>
+
+        <div class="uni-grid">
+          <div class="uni-pill">Technion</div>
+          <div class="uni-pill">Hebrew University</div>
+          <div class="uni-pill">Ben Gurion University</div>
+          <div class="uni-pill">Bar Ilan University</div>
+          <div class="uni-pill">Ariel University</div>
+          <div class="uni-pill">HIT + Azrieli College</div>
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <h3>Program Partners</h3>
+        <div class="partner-list">
+          <div class="partner-item">
+            <div class="partner-dot" style="background:var(--navy);"></div>
+            <div>
+              <div class="partner-name">Out for Change (Yotzim L'Shinui)</div>
+              <div class="partner-role">Lead coordinating body | Target audience expertise, marketing &amp; support wrap</div>
+            </div>
+          </div>
+          <div class="partner-item">
+            <div class="partner-dot" style="background:var(--cyan);"></div>
+            <div>
+              <div class="partner-name">Atidim L'Ta'asiya</div>
+              <div class="partner-role">Training &amp; academic infrastructure | Direct employer connections</div>
+            </div>
+          </div>
+          <div class="partner-item">
+            <div class="partner-dot" style="background:var(--pink);"></div>
+            <div>
+              <div class="partner-name">Tzurim Organization</div>
+              <div class="partner-role">Vocational training and engineering technician degrees</div>
+            </div>
+          </div>
+          <div class="partner-item">
+            <div class="partner-dot" style="background:var(--gold);"></div>
+            <div>
+              <div class="partner-name">Givna Prep — Jewish Agency</div>
+              <div class="partner-role">Pre-military technology track | IDF integration</div>
+            </div>
+          </div>
+          <div class="partner-item">
+            <div class="partner-dot" style="background:var(--navy-light);"></div>
+            <div>
+              <div class="partner-name">Mitztayevim el HaDegel</div>
+              <div class="partner-role">Screening, preparation &amp; integration into military service</div>
+            </div>
+          </div>
+          <div class="partner-item">
+            <div class="partner-dot" style="background:var(--cyan);"></div>
+            <div>
+              <div class="partner-name">Stef Foundation — Anchor Funder</div>
+              <div class="partner-role">Strategic philanthropic support from day one | Active steering committee</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     7. HUMAN STORY
+═══════════════════════════════════ -->
+<section id="story">
+  <div class="container">
+    <div class="story-inner">
+      <div class="story-content">
+        <div class="story-quote-mark">"</div>
+        <p class="story-quote">
+          More than <strong>25 ex-Haredi youth who chose to serve fell in the Iron Swords War</strong>.
+          They were embraced by the establishment when they fell —
+          but had they survived, they would have remained <strong>invisible and between the cracks</strong>,
+          discharged and searching for integration pathways that simply don't exist.
+        </p>
+        <div class="story-divider"></div>
+        <p class="story-context">
+          Beyond the clear economic case for integrating ex-ultra-Orthodox youth into quality employment —
+          there is a moral and ethical imperative here. A state that honors their sacrifice
+          must also honor their potential.
+          MetroTech is the mechanism that turns that recognition into measurable reality.
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+<!-- ═══════════════════════════════════
+     TESTIMONIALS — Graduate Voices
+═══════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <span class="eyebrow">Graduate Stories</span>
+      <h2 class="section-title">Voices from the Track</h2>
+      <p class="section-lead">Real outcomes from real participants — MetroTech graduates who changed the course of their lives.</p>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="t-quote-mark">&ldquo;</div>
+        <p class="t-body">
+          Before MetroTech, the tech industry felt like a world built for everyone but me.
+          Two years later, I&rsquo;m a junior software developer at a startup in Tel Aviv,
+          building products used by hundreds of thousands of people.
+          MetroTech didn&rsquo;t just open a door for me &mdash; it built me a door
+          I didn&rsquo;t even know was possible.
+        </p>
+        <div class="t-author">
+          <div class="t-avatar"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" fill="#0d2035"/>
+              <path d="M10 100 Q10 76 28 70 L40 83 L50 76 L60 83 L72 70 Q90 76 90 100 Z" fill="#25557C"/>
+              <rect x="42" y="66" width="16" height="14" rx="4" fill="#e0a87a"/>
+              <ellipse cx="50" cy="50" rx="22" ry="25" fill="#e0a87a"/>
+              <ellipse cx="28" cy="50" rx="4" ry="5.5" fill="#e0a87a"/>
+              <ellipse cx="72" cy="50" rx="4" ry="5.5" fill="#e0a87a"/>
+              <path d="M28 44 Q26 22 50 20 Q74 22 72 44 Q70 28 50 26 Q30 28 28 44Z" fill="#2c1810"/>
+              <path d="M28 44 Q24 52 27 62" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>
+              <path d="M72 44 Q76 52 73 62" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>
+              <path d="M35 37 Q41 34 46 36" stroke="#2c1810" stroke-width="2" stroke-linecap="round"/>
+              <path d="M54 36 Q59 34 65 37" stroke="#2c1810" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="41" cy="43" rx="5" ry="4" fill="white"/>
+              <ellipse cx="59" cy="43" rx="5" ry="4" fill="white"/>
+              <circle cx="41" cy="44" r="3" fill="#2a1505"/>
+              <circle cx="59" cy="44" r="3" fill="#2a1505"/>
+              <circle cx="40" cy="43" r="1" fill="white"/>
+              <circle cx="58" cy="43" r="1" fill="white"/>
+              <path d="M43 60 Q50 65 57 60" stroke="#b07055" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M44 60 Q50 65 56 60 Q54 63 50 64 Q46 63 44 60Z" fill="white" opacity="0.7"/>
+            </svg></div>
+          <div>
+            <div class="t-name">Yoav Cohen</div>
+            <div class="t-role">Junior Software Developer, Tel Aviv</div>
+            <div class="t-tag">MetroTech Graduate &middot; 2025</div>
+          </div>
+        </div>
+        <div class="t-accent-line"></div>
+      </div>
+
+      <div class="testimonial-card card-pink">
+        <div class="t-quote-mark">&ldquo;</div>
+        <p class="t-body">
+          I grew up in a world where university wasn&rsquo;t even part of the conversation.
+          MetroTech gave me the academic foundation, the mentorship, and the community
+          to pursue a degree in data science.
+          Today I work at a leading analytics firm &mdash; and for the first time in my life,
+          I feel like I genuinely belong.
+        </p>
+        <div class="t-author">
+          <div class="t-avatar"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" fill="#1a0a30"/>
+              <path d="M28 55 Q24 70 28 86 Q38 96 50 97 Q62 96 72 86 Q76 70 72 55 Q70 64 50 62 Q30 64 28 55Z" fill="#1a0e08"/>
+              <path d="M8 100 Q8 76 26 70 L38 83 L50 76 L62 83 L74 70 Q92 76 92 100 Z" fill="#c0325e"/>
+              <rect x="42" y="66" width="16" height="14" rx="4" fill="#f0c0a0"/>
+              <ellipse cx="50" cy="50" rx="22" ry="25" fill="#f0c0a0"/>
+              <ellipse cx="28" cy="50" rx="4" ry="5.5" fill="#f0c0a0"/>
+              <ellipse cx="72" cy="50" rx="4" ry="5.5" fill="#f0c0a0"/>
+              <path d="M28 44 Q26 22 50 20 Q74 22 72 44 Q70 28 50 26 Q30 28 28 44Z" fill="#1a0e08"/>
+              <path d="M28 44 Q22 55 24 74 Q26 68 28 62" fill="#1a0e08"/>
+              <path d="M72 44 Q78 55 76 74 Q74 68 72 62" fill="#1a0e08"/>
+              <path d="M35 37 Q41 33 46 35" stroke="#1a0e08" stroke-width="2" stroke-linecap="round"/>
+              <path d="M54 35 Q59 33 65 37" stroke="#1a0e08" stroke-width="2" stroke-linecap="round"/>
+              <path d="M35 39 Q38 37 41 38 Q43 37 45 39" stroke="#1a0e08" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <path d="M55 39 Q57 37 59 38 Q61 37 63 39" stroke="#1a0e08" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="41" cy="43" rx="5" ry="4" fill="white"/>
+              <ellipse cx="59" cy="43" rx="5" ry="4" fill="white"/>
+              <circle cx="41" cy="44" r="3" fill="#2a1505"/>
+              <circle cx="59" cy="44" r="3" fill="#2a1505"/>
+              <circle cx="40" cy="43" r="1" fill="white"/>
+              <circle cx="58" cy="43" r="1" fill="white"/>
+              <path d="M44 62 Q47 60 50 61 Q53 60 56 62" fill="#e06080"/>
+              <path d="M43 62 Q50 67 57 62 Q53 65 50 66 Q47 65 43 62Z" fill="#c84060"/>
+              <circle cx="26" cy="52" r="2.5" fill="#FFD067"/>
+              <circle cx="74" cy="52" r="2.5" fill="#FFD067"/>
+            </svg></div>
+          <div>
+            <div class="t-name">Maya Goldberg</div>
+            <div class="t-role">Data Science Analyst, Tel Aviv</div>
+            <div class="t-tag">MetroTech Graduate &middot; 2025</div>
+          </div>
+        </div>
+        <div class="t-accent-line"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     8. PARTNERSHIP
+═══════════════════════════════════ -->
+<section id="partnership">
+  <div class="container">
+    <span class="eyebrow">The Partnership Opportunity</span>
+    <h2 class="section-title">Where Your Investment Creates the Greatest Impact</h2>
+    <p class="section-lead">
+      The state covers part of the cost — but not the components that actually determine whether a participant
+      completes the program or drops out. That's precisely where your partnership becomes critical.
+    </p>
+
+    <div class="partnership-grid">
+      <div class="what-we-need">
+        <div class="need-item">
+          <div class="need-item-icon n1">🧑‍🤝‍🧑</div>
+          <div>
+            <h4>Personal Mentoring Network</h4>
+            <p>One-on-one accompaniment throughout the full program — the single most important factor preventing dropout and ensuring persistence.</p>
+          </div>
+        </div>
+        <div class="need-item">
+          <div class="need-item-icon n2">💵</div>
+          <div>
+            <h4>Supplemental Living Stipends</h4>
+            <p>Financial support that allows participants to study full-time instead of juggling two jobs just to survive.</p>
+          </div>
+        </div>
+        <div class="need-item">
+          <div class="need-item-icon n3">🔗</div>
+          <div>
+            <h4>Partnership Coordination</h4>
+            <p>Managing the complex ecosystem — steering committee, inter-organizational sync, measurement and accountability.</p>
+          </div>
+        </div>
+        <div class="need-item">
+          <div class="need-item-icon n4">📈</div>
+          <div>
+            <h4>Scaling to 200 Participants</h4>
+            <p>New tracks not yet launched — including engineering technician pathways and dedicated tracks for women.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="what-you-get">
+        <h3>What Strategic Partnership Offers</h3>
+        <div class="benefit-list">
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Proven government leverage</strong> — every philanthropic dollar unlocks state resources that multiply the impact
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Full transparency &amp; measurement</strong> — steering committee, quarterly reports, clear quantitative and qualitative targets
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Irreplaceable expertise</strong> — founded by ex-Haredim for ex-Haredim, with unmatched trust and ground-level understanding
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Demonstrated national impact</strong> — a program already running in the field with real, early results
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Strategic partnership, not charity</strong> — a seat on the steering committee, influence on program direction, and shared branding
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     9. FINAL CTA
+═══════════════════════════════════ -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <span class="eyebrow" style="text-align:center; display:block;">Next Step</span>
+      <h2 class="section-title">Ready to Talk Partnership?</h2>
+      <p class="section-lead">
+        MetroTech is a game-changer in the vision of integrating ex-ultra-Orthodox youth into Israeli society.
+        The primary beneficiary will be Israeli society as a whole —
+        a society in urgent need of skilled, values-driven people ready to take on national challenges.
+      </p>
+      <div class="cta-actions">
+        <a href="mailto:info@leshinuy.org" class="btn-primary btn-big">Let's Talk Partnership</a>
+      </div>
+      <div class="contact-info">
+        <a href="mailto:info@leshinuy.org">info@leshinuy.org</a>
+        &nbsp;·&nbsp;
+        <a href="http://www.leshinuy.org" target="_blank">www.leshinuy.org</a>
+        &nbsp;·&nbsp;
+        2 Herbert Samuel St., Jerusalem, Israel
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <p>Out for Change (Yotzim L'Shinui) | NGO Registration: 580571180 | © 2026</p>
+    <p style="margin-top:8px; opacity:0.6;">MetroTech — Integrating Ex-Ultra-Orthodox Youth into Technology Careers</p>
+  </div>
+</footer>
+
+</body>
+</html>
